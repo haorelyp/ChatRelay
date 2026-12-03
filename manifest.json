@@ -1,0 +1,74 @@
+{
+  "manifest_version": 3,
+  "name": "ChatRelay",
+  "version": "1.0.0",
+  "description": "在 Gemini、ChatGPT 和豆包网页插入和备份个人常用语。",
+  "permissions": [
+    "storage"
+  ],
+  "background": {
+    "service_worker": "storage.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://gemini.google.com/*",
+        "https://chatgpt.com/*",
+        "https://www.doubao.com/chat*",
+        "https://doubao.com/chat*"
+      ],
+      "css": [
+        "host.css"
+      ],
+      "js": [
+        "doubao.js",
+        "editor.js",
+        "backup.js",
+        "backup-view.js",
+        "panel-interactions.js",
+        "view.js",
+        "md-gemini.js",
+        "md-chatgpt.js",
+        "md-view.js",
+        "stash-sites.js",
+        "stash-bytes.js",
+        "stash-view.js",
+        "gemini.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "panel.css",
+        "icons/icon-48.png"
+      ],
+      "matches": [
+        "https://gemini.google.com/*",
+        "https://chatgpt.com/*",
+        "https://www.doubao.com/*",
+        "https://doubao.com/*"
+      ]
+    }
+  ],
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "action": {
+    "default_title": "ChatRelay",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png"
+    }
+  },
+  "host_permissions": [
+    "https://*.googleusercontent.com/*",
+    "https://lh3.google.com/*",
+    "https://*.byteimg.com/*",
+    "https://*.doubaoimg.com/*"
+  ]
+}

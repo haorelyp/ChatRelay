@@ -1,0 +1,22 @@
+#gemini-quick-insert-root {
+  all: initial !important;
+  position: fixed !important;
+  inset: 0 !important;
+  pointer-events: none !important;
+  z-index: 2147483646 !important;
+}
+[data-gqi-stash-hover] { outline: 2px solid #648cff !important; outline-offset: 2px; position: relative; }
+[data-gqi-stash-hover]::before {
+  content: '点击收集此消息';
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  right: 0;
+  padding: 2px 6px;
+  background: #234986;
+  border-radius: 4px;
+  color: white;
+  font: 12px sans-serif;
+  pointer-events: none;
+}
+img[data-gqi-stash-hover] { outline-offset: -2px; }
